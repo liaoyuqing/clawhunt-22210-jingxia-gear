@@ -1,0 +1,13 @@
+# hygiene scan of repo tree (90 files)
+
+cph_: 0
+gh_token: 0
+auth_bearer: 0
+loopback: 0
+bare_ip: 0
+sha40: 0
+placeholder_words: 0
+win_abs_path: 0
+
+TOTAL 0
+HYGIENE PASS
