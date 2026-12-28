@@ -1,0 +1,21 @@
+# AC5 · 来源与授权 + 唯一性签核
+
+## 来源与授权（provenance/）
+
+- AUTHORIZATION.md：文档 CC BY 4.0（明示 AI 训练/评测/改写），代码 MIT。
+- SOURCES.md：逐项来源（任务书、契约、初始工程、模拟器、参考解、验收器、种子、通告）。
+- DEPENDENCIES.md：依赖与许可证（next MIT、react MIT、typescript Apache-2.0、vitest MIT、@playwright/test Apache-2.0、node:sqlite Node 许可）。
+- FILE-SOURCES.csv：逐文件来源表。
+- licenses/：MIT 与 CC BY 4.0 文本。
+
+全部品牌、器材、通告、剧组、账号、日期、数值均为原创虚构；无真实合同、客户、个人信息、有效凭证或第三方无权素材。
+
+## 唯一性签核（对系列已有交付题）
+
+- 题材：镜匣器材库（虚构器材租赁工作室）x 拍板（虚构拍摄通告 API）——「器材租赁 + 拍摄通告接口联调」。
+- 栈与结构：Next.js 15 App Router + TypeScript + SQLite（node:sqlite），单仓 jingxia_gear/ + mock_partner/ + contracts/ + solution/ + verifier/。
+- 对照系列已投/已交付题（8292 陶社电商、8331 班汐 SaaS 落地页、8355 禾隐山舍官网、22226 石阶停车、22227、22228）：未发现同对象（器材库/拍板通告）、同路由（/shoots、/api/v1/call-sheets、/api/v1/reservations）、同夹具（18 件序列号器材、2 套机 A/B、11 条通告）的重复。
+- 对象/路由/夹具指纹：jingxia_gear; /shoots; /api/v1/call-sheets; /api/v1/reservations; PK-001..PK-011; JX-SN-0001..18; A/B 套机。
+- 结论：本题为独立原创，不与系列已有题重复。
+
+（上记系列题为口头引用，仅用于本签核，不进入交付正文。）

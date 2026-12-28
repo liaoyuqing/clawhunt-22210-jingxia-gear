@@ -1,0 +1,279 @@
+[
+  {
+    "sheetId": "PK-001",
+    "title": "《春信》杂志春季平面",
+    "shootOn": "2027-01-08",
+    "loadInAt": "2027-01-07T16:30:00+00:00",
+    "returnAt": "2027-01-09T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 2
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-002",
+    "title": "《夜航》短片试拍",
+    "shootOn": "2027-01-12",
+    "loadInAt": "2027-01-11T01:00:00+00:00",
+    "returnAt": "2027-01-13T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 1
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-003",
+    "title": "《潮汐》广告静物",
+    "shootOn": "2027-01-16",
+    "loadInAt": "2027-01-15T01:00:00+00:00",
+    "returnAt": "2027-01-17T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 2
+      },
+      {
+        "category": "镜头",
+        "qty": 2
+      },
+      {
+        "category": "监视器",
+        "qty": 2
+      },
+      {
+        "category": "三脚架",
+        "qty": 2
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-004",
+    "title": "《白塔》纪录片采访",
+    "shootOn": "2027-02-04",
+    "loadInAt": "2027-02-02T01:00:00+00:00",
+    "returnAt": "2027-02-04T16:30:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 2
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-005",
+    "title": "《松风》品牌片",
+    "shootOn": "2027-02-08",
+    "loadInAt": "2027-02-07T01:00:00+00:00",
+    "returnAt": "2027-02-09T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 2
+      },
+      {
+        "category": "镜头",
+        "qty": 2
+      },
+      {
+        "category": "监视器",
+        "qty": 2
+      },
+      {
+        "category": "三脚架",
+        "qty": 2
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-006",
+    "title": "《逆光》服装目录",
+    "shootOn": "2027-02-18",
+    "loadInAt": "2027-02-17T01:00:00+00:00",
+    "returnAt": "2027-02-19T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 2
+      },
+      {
+        "category": "电池",
+        "qty": 2
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-007",
+    "title": "《雨幕》MV 拍摄",
+    "shootOn": "2027-02-25",
+    "loadInAt": "2027-02-24T01:00:00+00:00",
+    "returnAt": "2027-02-27T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 2
+      },
+      {
+        "category": "镜头",
+        "qty": 2
+      },
+      {
+        "category": "电池",
+        "qty": 4
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-008",
+    "title": "《点灯》节日宣传",
+    "shootOn": "2027-03-02",
+    "loadInAt": "2027-03-01T01:00:00+00:00",
+    "returnAt": "2027-03-03T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 2
+      },
+      {
+        "category": "监视器",
+        "qty": 1
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-009",
+    "title": "《山雀》自然短片",
+    "shootOn": "2027-03-08",
+    "loadInAt": "2027-03-07T01:00:00+00:00",
+    "returnAt": "2027-03-10T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 1
+      },
+      {
+        "category": "三脚架",
+        "qty": 1
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-010",
+    "title": "《回声》访谈棚拍",
+    "shootOn": "2027-03-15",
+    "loadInAt": "2027-03-14T01:00:00+00:00",
+    "returnAt": "2027-03-16T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 2
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 2
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  },
+  {
+    "sheetId": "PK-011",
+    "title": "《末班车》毕业短片",
+    "shootOn": "2027-03-22",
+    "loadInAt": "2027-03-21T01:00:00+00:00",
+    "returnAt": "2027-03-24T10:00:00+00:00",
+    "needs": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 2
+      },
+      {
+        "category": "监视器",
+        "qty": 1
+      },
+      {
+        "category": "三脚架",
+        "qty": 1
+      }
+    ],
+    "revision": 1,
+    "status": "active"
+  }
+]

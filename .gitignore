@@ -1,0 +1,21 @@
+# dependencies and build output
+node_modules/
+.next/
+*.tsbuildinfo
+test-results/
+playwright-report/
+coverage/
+
+# local workdirs kept out of the published package
+/.scratch/
+/clean/
+/workspace/jingxia_gear/data/
+
+# handoff files (local only)
+/session-id.txt
+/REQUIREMENT.md
+/REVIEW.md
+/BLOCKER.md
+/HANDOFF.md
+/assets.json
+/submit-result.json

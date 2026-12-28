@@ -1,0 +1,100 @@
+openapi: 3.1.0
+info:
+  title: 镜匣器材库 · 拍板通告接口联调契约
+  version: 1.0.0
+  description: |
+    两部分接口：
+    1) 「拍板」拍摄通告 API（由 mock_partner 模拟器提供，只读）；
+    2) 镜匣器材库要新增的本地接口（/api/v1/...，由做题者实现）。
+servers:
+  - url: '{PARTNER_URL}'
+    description: 拍板模拟器（环境变量 MOCK_PARTNER_URL 指定）
+  - url: '{APP_URL}'
+    description: 镜匣器材库（Next.js 应用，端口以启动输出为准）
+paths:
+  /v1/call-sheets:
+    get:
+      summary: 拍板 · 通告分页列表
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema: { type: string }
+          description: 不透明游标。首页不传；每页返回 nextCursor，原样带到下一页；nextCursor 为 null 表示结束。
+      responses:
+        '200':
+          description: 一页通告
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, nextCursor]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/CallSheet' }
+                  nextCursor: { type: [string, 'null'] }
+        '429':
+          description: 限流。响应头 Retry-After 为秒数；必须等待后重试同一 cursor，不重复不跳页。
+          headers:
+            Retry-After: { schema: { type: string } }
+components:
+  schemas:
+    CallSheet:
+      type: object
+      required: [sheetId, title, shootOn, loadInAt, returnAt, needs, revision, status]
+      properties:
+        sheetId: { type: string, examples: ['PK-001'] }
+        title: { type: string }
+        shootOn: { type: string, format: date, description: Asia/Shanghai 业务日期 YYYY-MM-DD }
+        loadInAt: { type: string, description: '带 +00:00 的时间戳，如 2027-01-07T16:30:00+00:00' }
+        returnAt: { type: string, description: 带 +00:00 的时间戳 }
+        needs:
+          type: array
+          items:
+            type: object
+            required: [category, qty]
+            properties:
+              category: { type: string }
+              qty: { type: integer, minimum: 1 }
+        revision: { type: integer, minimum: 1 }
+        status: { type: string, enum: [active, cancelled] }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details: { type: object }
+  x-local-api:
+    description: |
+      镜匣器材库新增接口（全部 JSON；失败返回 Error 形状；未登录 401 AUTH_REQUIRED，越权 403 FORBIDDEN）。
+    paths:
+      /api/v1/shoots/sync:
+        post:
+          summary: 助理。从拍板分页拉全量通告并落库（幂等，按 revision 单调）。
+          responses: { '200': { description: '{ synced, pages, applied, skipped }' } }
+      /api/v1/call-sheets:
+        get:
+          summary: 本地通告列表（可 ?date=YYYY-MM-DD&category=机身&status=active），带回齐套摘要。
+          responses: { '200': { description: '{ items: [...] }' } }
+      /api/v1/call-sheets/{sheetId}:
+        get:
+          summary: 通告详情 + 占用区间 + 逐类可用量/缺件数。
+          responses: { '200': { description: '{ sheet, needs, occupancy, availability, kit }' } }
+      /api/v1/reservations:
+        post:
+          summary: 助理。按通告一键建预占草稿。必须带 Idempotency-Key 请求头。
+          responses: { '201': { description: '{ reservation }' }, '409': { description: IDEMPOTENCY_CONFLICT } }
+      /api/v1/reservations/{id}:
+        get: { summary: 预占详情（含 items 与 days） }
+      /api/v1/reservations/{id}/confirm:
+        post:
+          summary: 库管。事务内重查齐套、缓冲、版本与库存后确认。必须带 Idempotency-Key。
+          responses: { '200': { description: '{ reservation }' }, '409': { description: 'CONFLICT / VERSION_CONFLICT / IDEMPOTENCY_CONFLICT' } }
+      /api/v1/reservations/{id}/cancel:
+        post: { summary: 库管。取消预占并释放占用日。 }

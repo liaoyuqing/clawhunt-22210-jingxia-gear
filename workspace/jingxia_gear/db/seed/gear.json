@@ -1,0 +1,128 @@
+[
+  {
+    "id": "G-01",
+    "serialNo": "JX-SN-0001",
+    "name": "镜匣 机身 一号",
+    "category": "机身",
+    "status": "active"
+  },
+  {
+    "id": "G-02",
+    "serialNo": "JX-SN-0002",
+    "name": "镜匣 机身 二号",
+    "category": "机身",
+    "status": "active"
+  },
+  {
+    "id": "G-03",
+    "serialNo": "JX-SN-0003",
+    "name": "镜匣 机身 三号",
+    "category": "机身",
+    "status": "active"
+  },
+  {
+    "id": "G-04",
+    "serialNo": "JX-SN-0004",
+    "name": "镜匣 机身 四号",
+    "category": "机身",
+    "status": "active"
+  },
+  {
+    "id": "G-05",
+    "serialNo": "JX-SN-0005",
+    "name": "镜匣 机身 五号",
+    "category": "机身",
+    "status": "active"
+  },
+  {
+    "id": "G-06",
+    "serialNo": "JX-SN-0006",
+    "name": "镜匣 机身 六号",
+    "category": "机身",
+    "status": "active"
+  },
+  {
+    "id": "G-07",
+    "serialNo": "JX-SN-0007",
+    "name": "镜匣 镜头 一号",
+    "category": "镜头",
+    "status": "active"
+  },
+  {
+    "id": "G-08",
+    "serialNo": "JX-SN-0008",
+    "name": "镜匣 镜头 二号",
+    "category": "镜头",
+    "status": "active"
+  },
+  {
+    "id": "G-09",
+    "serialNo": "JX-SN-0009",
+    "name": "镜匣 镜头 三号",
+    "category": "镜头",
+    "status": "active"
+  },
+  {
+    "id": "G-10",
+    "serialNo": "JX-SN-0010",
+    "name": "镜匣 镜头 四号",
+    "category": "镜头",
+    "status": "active"
+  },
+  {
+    "id": "G-11",
+    "serialNo": "JX-SN-0011",
+    "name": "镜匣 电池 一号",
+    "category": "电池",
+    "status": "active"
+  },
+  {
+    "id": "G-12",
+    "serialNo": "JX-SN-0012",
+    "name": "镜匣 电池 二号",
+    "category": "电池",
+    "status": "active"
+  },
+  {
+    "id": "G-13",
+    "serialNo": "JX-SN-0013",
+    "name": "镜匣 电池 三号",
+    "category": "电池",
+    "status": "active"
+  },
+  {
+    "id": "G-14",
+    "serialNo": "JX-SN-0014",
+    "name": "镜匣 电池 四号",
+    "category": "电池",
+    "status": "active"
+  },
+  {
+    "id": "G-15",
+    "serialNo": "JX-SN-0015",
+    "name": "镜匣 监视器 一号",
+    "category": "监视器",
+    "status": "active"
+  },
+  {
+    "id": "G-16",
+    "serialNo": "JX-SN-0016",
+    "name": "镜匣 监视器 二号",
+    "category": "监视器",
+    "status": "active"
+  },
+  {
+    "id": "G-17",
+    "serialNo": "JX-SN-0017",
+    "name": "镜匣 三脚架 一号",
+    "category": "三脚架",
+    "status": "active"
+  },
+  {
+    "id": "G-18",
+    "serialNo": "JX-SN-0018",
+    "name": "镜匣 三脚架 二号",
+    "category": "三脚架",
+    "status": "active"
+  }
+]

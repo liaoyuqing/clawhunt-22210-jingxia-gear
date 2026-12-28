@@ -1,0 +1,165 @@
+
+== db:reset #1 ==
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "<path>" "<path>" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> jingxia-gear@0.1.0 db:reset
+> node db/reset.mjs
+
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}
+(node:48340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0
+
+
+== db:reset #2 ==
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "<path>" "<path>" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> jingxia-gear@0.1.0 db:reset
+> node db/reset.mjs
+
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}
+(node:44184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0
+
+
+== npm test ==
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "<path>" "<path>" te ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> jingxia-gear@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <workspace>/workspace/jingxia_gear
+
+ ✓ tests/legacy-inventory.test.ts (3 tests) 10ms
+(node:41900) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/legacy.test.ts (3 tests) 6831ms
+   ✓ legacy seeded data > seeds 18 gear, 7 direct orders, 2 maintenance  2184ms
+   ✓ legacy seeded data > seeds 2 kits with the promised composition  1871ms
+   ✓ legacy seeded data > all serial numbers are unique  2771ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  20:19:49
+   Duration  18.37s (transform 199ms, setup 0ms, collect 292ms, tests 6.84s, environment 1ms, prepare 969ms)
+
+
+EXIT=0
+
+
+== npm run typecheck ==
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "<path>" "<path>" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> jingxia-gear@0.1.0 typecheck
+> tsc --noEmit
+
+
+EXIT=0
+
+
+== npm run build ==
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "<path>" "<path>" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> jingxia-gear@0.1.0 build
+> next build
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of <home>/pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles
+ if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * <workspace>/workspace/jingxia_gear\package-lock.json
+   * <workspace>\package-lock.json
+   * <workspace>\package-lock.json
+
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 13.3s
+   Linting and checking validity of types ...
+   Collecting page data ...
+(node:13136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39968) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24552) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      138 B         103 kB
+├ ○ /_not-found                            995 B         103 kB
+├ ƒ /api/gear                              138 B         103 kB
+├ ƒ /api/orders                            138 B         103 kB
+├ ƒ /api/session                           138 B         103 kB
+├ ƒ /gear                                  138 B         103 kB
+├ ○ /login                                 673 B         103 kB
+└ ƒ /orders                                138 B         103 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/255-a2419f74ea965125.js       46.3 kB
+  ├ chunks/4bd1b696-928e4956cf34d3e6.js  54.2 kB
+  └ other shared chunks (total)          1.91 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+EXIT=0
+

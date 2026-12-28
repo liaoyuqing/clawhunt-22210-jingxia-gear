@@ -1,0 +1,33 @@
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"callSheets":11,"users":4}
+node : (node:39220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+所在位置 行:1 字符: 178
++ ... 2210\clean; node verifier\run_all.mjs --app soltest *> ..\verificatio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:39220) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:23508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\ui.spec.ts:4:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /gear 旧页可用（18 件、类别筛选） (3.4s)
+  ok 2 tests\ui.spec.ts:12:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /orders 旧页可用（7 直属单、2 维修） (2.3s)
+  ok 3 tests\ui.spec.ts:18:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /shoots 列表与筛选 (2.8s)
+  ok 4 tests\ui.spec.ts:28:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 详情页显示占用区间、齐套与缺件数，并有一键建草稿按钮 (4.2s)
+  ok 5 tests\ui.spec.ts:36:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 缺件详情页显示缺件数 (2.9s)
+
+  5 passed (38.9s)
+
+ RUN  v3.2.7 <workspace>/verifier
+
+ ✓ tests/api.test.ts (19 tests) 2143ms
+   ✓ AC3-5 429 按 Retry-After 重试同页不重复不跳页 > 第 1 次 429 后重试仍拿到完整 11 条  1081ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  20:55:48
+   Duration  6.08s (transform 271ms, setup 0ms, collect 291ms, tests 2.14s, environment 1ms, prepare 669ms)
+
+VERIFIER ui exit=0 api exit=0

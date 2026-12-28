@@ -1,0 +1,11 @@
+path,origin,license
+task/*,原创,CC BY 4.0
+contracts/*,原创,CC BY 4.0
+workspace/jingxia_gear/**/*.ts,原创,MIT
+workspace/jingxia_gear/**/*.tsx,原创,MIT
+workspace/jingxia_gear/db/**,原创,CC BY 4.0
+mock_partner/**,原创,MIT
+solution/**,原创,MIT
+verifier/**,原创,MIT
+provenance/**,原创,CC BY 4.0
+verification/**,原创,CC BY 4.0

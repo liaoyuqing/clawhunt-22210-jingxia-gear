@@ -1,0 +1,9 @@
+{
+  "name": "jingxia-gear-delivery",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "db:reset": "node workspace/jingxia_gear/db/reset.mjs",
+    "verify:package": "node scripts/verify-package.mjs"
+  }
+}

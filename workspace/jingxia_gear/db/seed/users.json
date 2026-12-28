@@ -1,0 +1,26 @@
+[
+  {
+    "username": "assistant-1",
+    "name": "助理·林可",
+    "role": "assistant",
+    "loginCode": "assist-1001"
+  },
+  {
+    "username": "assistant-2",
+    "name": "助理·周野",
+    "role": "assistant",
+    "loginCode": "assist-1002"
+  },
+  {
+    "username": "keeper-1",
+    "name": "库管·陈朔",
+    "role": "keeper",
+    "loginCode": "keeper-2001"
+  },
+  {
+    "username": "viewer-1",
+    "name": "只读·顾见",
+    "role": "viewer",
+    "loginCode": "viewer-3001"
+  }
+]

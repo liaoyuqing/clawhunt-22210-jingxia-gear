@@ -1,0 +1,42 @@
+[
+  {
+    "code": "A",
+    "name": "A 套机",
+    "items": [
+      {
+        "category": "机身",
+        "qty": 1
+      },
+      {
+        "category": "镜头",
+        "qty": 1
+      },
+      {
+        "category": "电池",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "code": "B",
+    "name": "B 套机",
+    "items": [
+      {
+        "category": "机身",
+        "qty": 2
+      },
+      {
+        "category": "镜头",
+        "qty": 2
+      },
+      {
+        "category": "监视器",
+        "qty": 2
+      },
+      {
+        "category": "三脚架",
+        "qty": 2
+      }
+    ]
+  }
+]

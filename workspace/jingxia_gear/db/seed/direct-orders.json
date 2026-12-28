@@ -1,0 +1,72 @@
+[
+  {
+    "id": "DO-001",
+    "orderNo": "ZX-2027-001",
+    "customer": "青柠工作室",
+    "gearId": "G-01",
+    "startDate": "2027-01-10",
+    "endDate": "2027-01-12",
+    "status": "confirmed",
+    "note": "客户要求装车前复核"
+  },
+  {
+    "id": "DO-002",
+    "orderNo": "ZX-2027-002",
+    "customer": "鹿鸣广告",
+    "gearId": "G-07",
+    "startDate": "2027-01-10",
+    "endDate": "2027-01-12",
+    "status": "confirmed",
+    "note": "镜头先到先得"
+  },
+  {
+    "id": "DO-003",
+    "orderNo": "ZX-2027-003",
+    "customer": "山海纪录",
+    "gearId": "G-11",
+    "startDate": "2027-01-15",
+    "endDate": "2027-01-17",
+    "status": "confirmed",
+    "note": ""
+  },
+  {
+    "id": "DO-004",
+    "orderNo": "ZX-2027-004",
+    "customer": "青柠工作室",
+    "gearId": "G-02",
+    "startDate": "2027-01-20",
+    "endDate": "2027-01-22",
+    "status": "confirmed",
+    "note": "老客户加急"
+  },
+  {
+    "id": "DO-005",
+    "orderNo": "ZX-2027-005",
+    "customer": "北岸剧组",
+    "gearId": "G-08",
+    "startDate": "2027-02-01",
+    "endDate": "2027-02-03",
+    "status": "confirmed",
+    "note": ""
+  },
+  {
+    "id": "DO-006",
+    "orderNo": "ZX-2027-006",
+    "customer": "和风影业",
+    "gearId": "G-15",
+    "startDate": "2027-02-05",
+    "endDate": "2027-02-08",
+    "status": "confirmed",
+    "note": "需随箱带遮光罩"
+  },
+  {
+    "id": "DO-007",
+    "orderNo": "ZX-2027-007",
+    "customer": "小满传媒",
+    "gearId": "G-03",
+    "startDate": "2027-02-10",
+    "endDate": "2027-02-12",
+    "status": "confirmed",
+    "note": ""
+  }
+]

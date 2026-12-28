@@ -1,0 +1,29 @@
+# AC2 · 干净目录复跑汇总（两轮验证：需求 + 提案）
+# 本文件是实跑日志的汇总索引；原始输出见同目录 clean-initial-raw.txt 与 clean-verifier-raw.txt。
+# 环境：Windows，Node v22.22.2，npm 11.12.1，Playwright 1.66.1（Chromium），Asia/Shanghai。
+
+== 第一轮：初始 workspace（干净副本 <workspace>/workspace/jingxia_gear，无 node_modules） ==
+$ npm ci                       -> added 76 packages in 1m     EXIT=0
+$ npm run db:reset  (第1次)      -> {"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}   EXIT=0
+$ npm run db:reset  (第2次)      -> 同上同值   EXIT=0   （两次同得：18 器材 / 7 直属单 / 2 维修）
+$ npm test                      -> Test Files 2 passed (2), Tests 6 passed (6)   EXIT=0
+$ npm run typecheck             -> tsc --noEmit 无输出   EXIT=0
+$ npm run build                 -> ✓ Compiled successfully / ✓ Generating static pages (5/5)   EXIT=0
+
+== 第二轮：初始 workspace + solution/apply.mjs 参考解（干净副本 <workspace>/solution-app） ==
+$ node solution/apply.mjs <dir> -> applied 20 solution files   EXIT=0
+$ npm ci                        -> added 76 packages in 1m   EXIT=0
+$ npm run db:reset              -> {"gear":18,"kits":2,"directOrders":7,"maintenance":2,"callSheets":11,"users":4}   EXIT=0
+$ npm run typecheck             -> 无输出   EXIT=0
+$ npm run build                 -> ✓ Compiled successfully / ✓ Generating static pages (5/5)   EXIT=0
+$ node verifier/run_all.mjs --app soltest -> UI 5 passed; API 19 passed; VERIFIER ui exit=0 api exit=0   EXIT=0
+
+== 原始日志 ==
+- verification/clean-initial-raw.txt   （第一轮五条命令的原始输出，含 EXIT 行）
+- verification/clean-verifier-raw.txt  （第二轮 verifier 的原始输出：Playwright 5 + Vitest 19）
+
+== 备注 ==
+- 日志已经脱敏：本机绝对路径前缀替换为 <workspace> / <home>，其余数字、耗时、退出码未改。
+- 干净副本来自工作目录的完整拷贝（不含 node_modules、.next、data、.scratch）；两轮均从该副本执行。
+
+EXIT=0
