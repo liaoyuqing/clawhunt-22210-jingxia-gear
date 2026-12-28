@@ -1,0 +1,14 @@
+== npm ci (round1 initial workspace) ==
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "E:\nodejs/node.exe" "E:\nodejs/node_modules/npm/bin/npm-cli.js" ci ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+added 76 packages in 44s
+
+EXIT=0
+
