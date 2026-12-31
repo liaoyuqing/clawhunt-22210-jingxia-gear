@@ -1,0 +1,704 @@
+### CMD: node <verifier>\node_modules\vitest\vitest.mjs run --reporter=verbose
+### START: 2026-12-31T11:29:59.689Z
+### EXIT CODE: 1
+### ORIGINAL STDOUT+STDERR
+
+ RUN  v3.2.7 <verifier>
+
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-01 GET /api/gear 返回 18 件、total=18 19ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-02 GET /api/gear?category=机身 过滤为 6 件 13ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-03 GET /api/gear?q=JX-SN-0007 精确命中 1 件 (G-07) 13ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-04 GET /api/orders 返回 7 张直属单与 2 条维修封锁，备注原样 16ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-05 /api/session 登录/会话/退出回归 63ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-06 旧页面 /gear 与 /orders 返回 200 且含关键内容 103ms
+ × tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-01 未登录访问所有 /api/v1 端点均 401 AUTH_REQUIRED 45ms
+   → POST /api/v1/shoots/sync: expected 404 to be 401 // Object.is equality
+ × tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-02 viewer 写操作全部 403 FORBIDDEN 17ms
+   → expected 404 to be 403 // Object.is equality
+ × tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-03 keeper 不能 sync / 建草稿（403），assistant 不能 confirm / cancel（403） 16ms
+   → expected 404 to be 403 // Object.is equality
+ × tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-04 未登录/越权优先于缺 Idempotency-Key（401/403 而非 400） 15ms
+   → expected 404 to be 401 // Object.is equality
+ × tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-05 有权限但缺 Idempotency-Key → 400 VALIDATION_ERROR（草稿与确认） 15ms
+   → expected 404 to be 400 // Object.is equality
+ × tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-06 缺 sheetId → 400；不存在的 sheetId/reservation → 404 NOT_FOUND 17ms
+   → expected 404 to be 400 // Object.is equality
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-01 首次 sync：11 条、2 页、applied=11、skipped=0 12ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-02 模拟器请求日志：恰 2 次 200；cursor=null→Y3Vyc29yOjY 原样；6+5 条 7ms
+   → expected [] to have a length of 2 but got +0
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-03 无变化再 sync：synced=11、pages=2；再次同步后列表仍 11 条且内容/版本不变（同 revision 可计 applied 或 skipped，记录实际值） 13ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-04 列表落库：11 条、sheetId 唯一、无重漏 14ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-05 逐条字段落库：title/shootOn/loadInAt/returnAt(+00:00)/needs/revision/status 11ms
+   → Cannot read properties of null (reading 'items')
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-06 429：按 Retry-After 重试同页，不重复不跳页，最终 11 条 5822ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-07 改期（高 revision 减量）：PK-003 r2 需求减半 → 本地同步为 r2 新需求 5078ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-08 乱序低 revision 不覆盖高版本（replay-old → skipped，仍为高版本） 27ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-09 通告取消只标记：PK-002 取消后本地 status=cancelled/revision=2；直属单、备注未被改 5404ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-01 详情返回 sheet/needs/occupancy/availability/kit 或等效齐套字段 17ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-02 UTC→Asia/Shanghai 跨日：PK-001 load 01-07T16:30Z 视为 01-08，占用 01-07..01-10；PK-004 return 02-04T16:30Z 视为 02-05，占用至 02-06 13ms
+   → Cannot read properties of null (reading 'occupancy')
+ × tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-03 全部 11 条占用区间与手算一致（首尾含） 17ms
+   → PK-001: expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-04 全部 11 条：整段最小可用量 + 齐套 + 缺件数 与手算一致 16ms
+   → Cannot read properties of null (reading 'complete')
+ × tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-05 PK-005 不齐套、缺件数=1（监视器整段最小可用 1） 13ms
+   → Cannot read properties of null (reading 'complete')
+ × tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-06 套机定义 A/B：齐套按整组，序列号不重复（A 套机全齐；B 套机在 PK-005 因监视器不足不齐） 12ms
+   → Cannot read properties of null (reading 'sheet')
+ × tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-07 本地通告列表筛选：?date= / ?category= / ?status=active 4562ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-01 建草稿 201；同 key 同体重发 201 同 id、仅 1 条 5629ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-02 同 key 异体 → 409 IDEMPOTENCY_CONFLICT，不产生新草稿 15ms
+   → expected 404 to be 409 // Object.is equality
+ × tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-03 确认 200 confirmed、写入占用日；同 key 同体重发 200 同结果；不同 key 再次确认 409 CONFLICT 26ms
+   → expected 404 to be 201 // Object.is equality
+ × tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-04 确认同 key 异体 → 409 IDEMPOTENCY_CONFLICT（首次确认带 body A，重发同 key 带 body B） 16ms
+   → Cannot read properties of null (reading 'reservation')
+ × tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-05 同一 Idempotency-Key 用在另一张预占的 confirm 上：记录实际行为（契约只写“同一 key 配不同请求体”，路径目标是否算请求体未明） 10ms
+   → Cannot read properties of null (reading 'reservation')
+ × tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-01 确认时重查齐套：PK-005 不齐套 → 409 CONFLICT 带缺件明细，草稿仍在 6590ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-02 确认时重查版本：草稿基于 r1，拍板改期到 r2 并 sync 后 confirm → 409 VERSION_CONFLICT 6487ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-03 同一器材同日唯一：PK-003 的两张草稿先后确认（不同 key），第一张占满监视器与三脚架，第二张 409 CONFLICT 带缺件明细 5691ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-04 两个库管并发确认同一草稿：恰一 200、一 409，且可读到最新 confirmed 状态 5399ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-05 取消只标记：已确认预占取消后状态 cancelled、占用日释放、记录仍可读；其他失败不计 6071ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-06 通告被取消后，已确认预占仍保留并继续占用日期（sync 取消后复核确认 PK-002 占用） 8603ms
+   → expected 404 to be 200 // Object.is equality
+ × tests/api.test.ts > X 一致性与修订迟到 > X-01 乱序回放后 sync：本地高版本内容不被旧 revision 覆盖（PK-001 先改到 r2 再回放） 4364ms
+   → expected 404 to be 200 // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  34 failed | 6 passed (40)
+   Start at  19:28:43
+   Duration  75.79s (transform 167ms, setup 0ms, collect 185ms, tests 74.82s, environment 0ms, prepare 154ms)
+
+
+(node:32448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33476) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36204) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37264) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33920) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 34 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-01 未登录访问所有 /api/v1 端点均 401 AUTH_REQUIRED
+AssertionError: POST /api/v1/shoots/sync: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/api.test.ts:131:37
+    129|     for (const [m, p, body] of writes) {
+    130|       const r = await app(m, p, { body, key: 'k-unauth' });
+    131|       expect(r.status, m + ' ' + p).toBe(401);
+       |                                     ^
+    132|       expectErrorBody(r.json, 'AUTH_REQUIRED');
+    133|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯
+
+ FAIL  tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-02 viewer 写操作全部 403 FORBIDDEN
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/api.test.ts:143:23
+    141|     const ck = ctx.viewer;
+    142|     const r1 = await app('POST', '/api/v1/shoots/sync', { cookie: ck }…
+    143|     expect(r1.status).toBe(403); expectErrorBody(r1.json, 'FORBIDDEN');
+       |                       ^
+    144|     const r2 = await app('POST', '/api/v1/reservations', { cookie: ck,…
+    145|     expect(r2.status).toBe(403); expectErrorBody(r2.json, 'FORBIDDEN');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯
+
+ FAIL  tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-03 keeper 不能 sync / 建草稿（403），assistant 不能 confirm / cancel（403）
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/api.test.ts:153:23
+    151|   it('A-03 keeper 不能 sync / 建草稿（403），assistant 不能 confirm / cancel（403…
+    152|     const k1 = await app('POST', '/api/v1/shoots/sync', { cookie: ctx.…
+    153|     expect(k1.status).toBe(403); expectErrorBody(k1.json, 'FORBIDDEN');
+       |                       ^
+    154|     const k2 = await app('POST', '/api/v1/reservations', { cookie: ctx…
+    155|     expect(k2.status).toBe(403); expectErrorBody(k2.json, 'FORBIDDEN');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯
+
+ FAIL  tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-04 未登录/越权优先于缺 Idempotency-Key（401/403 而非 400）
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ tests/api.test.ts:163:22
+    161|   it('A-04 未登录/越权优先于缺 Idempotency-Key（401/403 而非 400）', async () => {
+    162|     const u = await app('POST', '/api/v1/reservations', { body: { shee…
+    163|     expect(u.status).toBe(401);
+       |                      ^
+    164|     const k = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    165|     expect(k.status).toBe(403);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯
+
+ FAIL  tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-05 有权限但缺 Idempotency-Key → 400 VALIDATION_ERROR（草稿与确认）
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/api.test.ts:171:22
+    169|   it('A-05 有权限但缺 Idempotency-Key → 400 VALIDATION_ERROR（草稿与确认）', async…
+    170|     const r = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    171|     expect(r.status).toBe(400); expectErrorBody(r.json, 'VALIDATION_ER…
+       |                      ^
+    172|     const c = await app('POST', '/api/v1/reservations/RSV-x/confirm', …
+    173|     expect(c.status).toBe(400); expectErrorBody(c.json, 'VALIDATION_ER…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯
+
+ FAIL  tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-06 缺 sheetId → 400；不存在的 sheetId/reservation → 404 NOT_FOUND
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/api.test.ts:177:28
+    175|   it('A-06 缺 sheetId → 400；不存在的 sheetId/reservation → 404 NOT_FOUND', …
+    176|     const nosheet = await app('POST', '/api/v1/reservations', { cookie…
+    177|     expect(nosheet.status).toBe(400); expectErrorBody(nosheet.json, 'V…
+       |                            ^
+    178|     const bad = await app('POST', '/api/v1/reservations', { cookie: ct…
+    179|     expect(bad.status).toBe(404); expectErrorBody(bad.json, 'NOT_FOUND…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-01 首次 sync：11 条、2 页、applied=11、skipped=0
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:195:22
+    193|   it('S-01 首次 sync：11 条、2 页、applied=11、skipped=0', async () => {
+    194|     const r = await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a…
+    195|     expect(r.status).toBe(200);
+       |                      ^
+    196|     expect(r.json).toMatchObject({ synced: 11, pages: 2, applied: 11, …
+    197|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-02 模拟器请求日志：恰 2 次 200；cursor=null→Y3Vyc29yOjY 原样；6+5 条
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/api.test.ts:202:17
+    200|     expect(s.status).toBe(200);
+    201|     const log = s.json.log.filter((l: any) => l.path === '/v1/call-she…
+    202|     expect(log).toHaveLength(2);
+       |                 ^
+    203|     expect(log[0]).toMatchObject({ status: 200, cursor: null, n: 6 });
+    204|     expect(log[1]).toMatchObject({ status: 200, cursor: 'Y3Vyc29yOjY',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-03 无变化再 sync：synced=11、pages=2；再次同步后列表仍 11 条且内容/版本不变（同 revision 可计 applied 或 skipped，记录实际值）
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:209:22
+    207|   it('S-03 无变化再 sync：synced=11、pages=2；再次同步后列表仍 11 条且内容/版本不变（同 revisio…
+    208|     const r = await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a…
+    209|     expect(r.status).toBe(200);
+       |                      ^
+    210|     expect(r.json.synced).toBe(11);
+    211|     expect(r.json.pages).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-04 列表落库：11 条、sheetId 唯一、无重漏
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:220:22
+    218|   it('S-04 列表落库：11 条、sheetId 唯一、无重漏', async () => {
+    219|     const r = await app('GET', '/api/v1/call-sheets', { cookie: ctx.a1…
+    220|     expect(r.status).toBe(200);
+       |                      ^
+    221|     expect(r.json.items).toHaveLength(11);
+    222|     const ids = r.json.items.map((x: any) => x.sheetId).sort();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-05 逐条字段落库：title/shootOn/loadInAt/returnAt(+00:00)/needs/revision/status
+TypeError: Cannot read properties of null (reading 'items')
+ ❯ tests/api.test.ts:228:44
+    226|   it('S-05 逐条字段落库：title/shootOn/loadInAt/returnAt(+00:00)/needs/revisi…
+    227|     const r = await app('GET', '/api/v1/call-sheets', { cookie: ctx.a1…
+    228|     const byId = Object.fromEntries(r.json.items.map((x: any) => [x.sh…
+       |                                            ^
+    229|     const raw = JSON.parse(fs.readFileSync(process.env.MOCK_DATA_DIR +…
+    230|     for (const src of raw) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-06 429：按 Retry-After 重试同页，不重复不跳页，最终 11 条
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:253:22
+    251|     const r = await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a…
+    252|     const elapsed = Date.now() - t0;
+    253|     expect(r.status).toBe(200);
+       |                      ^
+    254|     expect(r.json).toMatchObject({ synced: 11, pages: 2, applied: 11, …
+    255|     expect(elapsed).toBeGreaterThanOrEqual(900); // Retry-After: 1 秒必须…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-07 改期（高 revision 减量）：PK-003 r2 需求减半 → 本地同步为 r2 新需求
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:268:83
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-08 乱序低 revision 不覆盖高版本（replay-old → skipped，仍为高版本）
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:291:22
+    289|     expect(ro.status).toBe(200);
+    290|     const r = await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a…
+    291|     expect(r.status).toBe(200);
+       |                      ^
+    292|     expect(r.json.skipped).toBeGreaterThanOrEqual(1);
+    293|     const one = await app('GET', '/api/v1/call-sheets/PK-003', { cooki…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/34]⎯
+
+ FAIL  tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-09 通告取消只标记：PK-002 取消后本地 status=cancelled/revision=2；直属单、备注未被改
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:302:83
+    300|   it('S-09 通告取消只标记：PK-002 取消后本地 status=cancelled/revision=2；直属单、备注未被改'…
+    301|     await resetAll();
+    302|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    303|     const cc = await mock('POST', '/_control/cancel', { body: { sheetI…
+    304|     expect(cc.status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/34]⎯
+
+ FAIL  tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-01 详情返回 sheet/needs/occupancy/availability/kit 或等效齐套字段
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:321:22
+    319|   it('K-01 详情返回 sheet/needs/occupancy/availability/kit 或等效齐套字段', async…
+    320|     const r = await app('GET', '/api/v1/call-sheets/PK-001', { cookie:…
+    321|     expect(r.status).toBe(200);
+       |                      ^
+    322|     expect(r.json.sheet.sheetId).toBe('PK-001');
+    323|     expect(r.json.occupancy).toEqual({ start: '2027-01-07', end: '2027…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/34]⎯
+
+ FAIL  tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-02 UTC→Asia/Shanghai 跨日：PK-001 load 01-07T16:30Z 视为 01-08，占用 01-07..01-10；PK-004 return 02-04T16:30Z 视为 02-05，占用至 02-06
+TypeError: Cannot read properties of null (reading 'occupancy')
+ ❯ tests/api.test.ts:330:19
+    328|   it('K-02 UTC→Asia/Shanghai 跨日：PK-001 load 01-07T16:30Z 视为 01-08，占用 0…
+    329|     const a = await app('GET', '/api/v1/call-sheets/PK-001', { cookie:…
+    330|     expect(a.json.occupancy).toEqual({ start: '2027-01-07', end: '2027…
+       |                   ^
+    331|     const b = await app('GET', '/api/v1/call-sheets/PK-004', { cookie:…
+    332|     expect(b.json.occupancy).toEqual({ start: '2027-02-01', end: '2027…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/34]⎯
+
+ FAIL  tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-03 全部 11 条占用区间与手算一致（首尾含）
+AssertionError: PK-001: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:337:28
+    335|     for (const id of ALL_IDS) {
+    336|       const r = await app('GET', '/api/v1/call-sheets/' + id, { cookie…
+    337|       expect(r.status, id).toBe(200);
+       |                            ^
+    338|       expect({ start: (r.json.occupancy || {}).start, end: (r.json.occ…
+    339|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/34]⎯
+
+ FAIL  tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-04 全部 11 条：整段最小可用量 + 齐套 + 缺件数 与手算一致
+TypeError: Cannot read properties of null (reading 'complete')
+ ❯ tests/api.test.ts:345:21
+    343|       const r = await app('GET', '/api/v1/call-sheets/' + id, { cookie…
+    344|       const e = EXP[id];
+    345|       expect(r.json.complete, id + ' complete').toBe(e.complete);
+       |                     ^
+    346|       expect(r.json.shortage, id + ' shortage').toBe(e.shortage);
+    347|       const av = r.json.availability || r.json.needs || [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/34]⎯
+
+ FAIL  tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-05 PK-005 不齐套、缺件数=1（监视器整段最小可用 1）
+TypeError: Cannot read properties of null (reading 'complete')
+ ❯ tests/api.test.ts:360:19
+    358|   it('K-05 PK-005 不齐套、缺件数=1（监视器整段最小可用 1）', async () => {
+    359|     const r = await app('GET', '/api/v1/call-sheets/PK-005', { cookie:…
+    360|     expect(r.json.complete).toBe(false);
+       |                   ^
+    361|     expect(r.json.shortage).toBe(1);
+    362|     const mon = r.json.availability.find((x: any) => x.category === '监…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/34]⎯
+
+ FAIL  tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-06 套机定义 A/B：齐套按整组，序列号不重复（A 套机全齐；B 套机在 PK-005 因监视器不足不齐）
+TypeError: Cannot read properties of null (reading 'sheet')
+ ❯ tests/api.test.ts:368:43
+    366|     // PK-001 需求恰好等于 A 套机组成：机身1 镜头1 电池2 → 齐套
+    367|     const p1 = await app('GET', '/api/v1/call-sheets/PK-001', { cookie…
+    368|     const n1 = Object.fromEntries(p1.json.sheet.needs.map((n: any) => …
+       |                                           ^
+    369|     expect(n1).toEqual({ 机身: 1, 镜头: 1, 电池: 2 });
+    370|     // PK-003 需求等于 B 套机组成：机身2 镜头2 监视器2 三脚架2 → 齐套
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/34]⎯
+
+ FAIL  tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-07 本地通告列表筛选：?date= / ?category= / ?status=active
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:380:83
+    378|   it('K-07 本地通告列表筛选：?date= / ?category= / ?status=active', async () =>…
+    379|     await resetAll();
+    380|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    381|     const d = await app('GET', '/api/v1/call-sheets?date=2027-02-07', …
+    382|     expect(d.status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/34]⎯
+
+ FAIL  tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-01 建草稿 201；同 key 同体重发 201 同 id、仅 1 条
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:399:83
+    397|   it('I-01 建草稿 201；同 key 同体重发 201 同 id、仅 1 条', async () => {
+    398|     await resetAll();
+    399|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    400|     const r1 = await app('POST', '/api/v1/reservations', { cookie: ctx…
+    401|     expect(r1.status).toBe(201);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/34]⎯
+
+ FAIL  tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-02 同 key 异体 → 409 IDEMPOTENCY_CONFLICT，不产生新草稿
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/api.test.ts:416:22
+    414|   it('I-02 同 key 异体 → 409 IDEMPOTENCY_CONFLICT，不产生新草稿', async () => {
+    415|     const r = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    416|     expect(r.status).toBe(409);
+       |                      ^
+    417|     expectErrorBody(r.json, 'IDEMPOTENCY_CONFLICT');
+    418|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/34]⎯
+
+ FAIL  tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-03 确认 200 confirmed、写入占用日；同 key 同体重发 200 同结果；不同 key 再次确认 409 CONFLICT
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ tests/api.test.ts:423:22
+    421|     // 找到 I-01 的草稿 id 通过详情页/列表均可，这里重新建一张更清晰
+    422|     const d = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    423|     expect(d.status).toBe(201);
+       |                      ^
+    424|     const rid = d.json.reservation.id;
+    425|     const c1 = await app('POST', '/api/v1/reservations/' + rid + '/con…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/34]⎯
+
+ FAIL  tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-04 确认同 key 异体 → 409 IDEMPOTENCY_CONFLICT（首次确认带 body A，重发同 key 带 body B）
+TypeError: Cannot read properties of null (reading 'reservation')
+ ❯ tests/api.test.ts:442:24
+    440|   it('I-04 确认同 key 异体 → 409 IDEMPOTENCY_CONFLICT（首次确认带 body A，重发同 key …
+    441|     const d = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    442|     const rid = d.json.reservation.id;
+       |                        ^
+    443|     const c1 = await app('POST', '/api/v1/reservations/' + rid + '/con…
+    444|     expect(c1.status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/34]⎯
+
+ FAIL  tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-05 同一 Idempotency-Key 用在另一张预占的 confirm 上：记录实际行为（契约只写“同一 key 配不同请求体”，路径目标是否算请求体未明）
+TypeError: Cannot read properties of null (reading 'reservation')
+ ❯ tests/api.test.ts:455:24
+    453|   it('I-05 同一 Idempotency-Key 用在另一张预占的 confirm 上：记录实际行为（契约只写“同一 key 配不…
+    454|     const d1 = await app('POST', '/api/v1/reservations', { cookie: ctx…
+    455|     const r1 = d1.json.reservation.id;
+       |                        ^
+    456|     const c1 = await app('POST', '/api/v1/reservations/' + r1 + '/conf…
+    457|     expect(c1.status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/34]⎯
+
+ FAIL  tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-01 确认时重查齐套：PK-005 不齐套 → 409 CONFLICT 带缺件明细，草稿仍在
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:478:83
+    476|   it('C-01 确认时重查齐套：PK-005 不齐套 → 409 CONFLICT 带缺件明细，草稿仍在', async () => {
+    477|     await resetAll();
+    478|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    479|     const d = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    480|     expect(d.status).toBe(201); // 草稿允许先建，确认时才重查
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/34]⎯
+
+ FAIL  tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-02 确认时重查版本：草稿基于 r1，拍板改期到 r2 并 sync 后 confirm → 409 VERSION_CONFLICT
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:493:83
+    491|   it('C-02 确认时重查版本：草稿基于 r1，拍板改期到 r2 并 sync 后 confirm → 409 VERSION_CON…
+    492|     await resetAll();
+    493|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    494|     const d = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    495|     const rid = d.json.reservation.id;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/34]⎯
+
+ FAIL  tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-03 同一器材同日唯一：PK-003 的两张草稿先后确认（不同 key），第一张占满监视器与三脚架，第二张 409 CONFLICT 带缺件明细
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:508:83
+    506|   it('C-03 同一器材同日唯一：PK-003 的两张草稿先后确认（不同 key），第一张占满监视器与三脚架，第二张 409 CONF…
+    507|     await resetAll();
+    508|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    509|     // PK-003（占用 01-14..01-18）整段可用：监视器 2、三脚架 2、机身 5、镜头 4；需求各 2 → 刚好占满监…
+    510|     const d1 = await app('POST', '/api/v1/reservations', { cookie: ctx…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/34]⎯
+
+ FAIL  tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-04 两个库管并发确认同一草稿：恰一 200、一 409，且可读到最新 confirmed 状态
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:543:83
+    541|   it('C-04 两个库管并发确认同一草稿：恰一 200、一 409，且可读到最新 confirmed 状态', async () =>…
+    542|     await resetAll();
+    543|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    544|     const d = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    545|     expect(d.status).toBe(201);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/34]⎯
+
+ FAIL  tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-05 取消只标记：已确认预占取消后状态 cancelled、占用日释放、记录仍可读；其他失败不计
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:566:83
+    564|   it('C-05 取消只标记：已确认预占取消后状态 cancelled、占用日释放、记录仍可读；其他失败不计', async () =>…
+    565|     await resetAll();
+    566|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    567|     const d = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    568|     const rid = d.json.reservation.id;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/34]⎯
+
+ FAIL  tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-06 通告被取消后，已确认预占仍保留并继续占用日期（sync 取消后复核确认 PK-002 占用）
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:587:83
+    585|   it('C-06 通告被取消后，已确认预占仍保留并继续占用日期（sync 取消后复核确认 PK-002 占用）', async () =…
+    586|     await resetAll();
+    587|     expect((await app('POST', '/api/v1/shoots/sync', { cookie: ctx.a1 …
+       |                                                                                   ^
+    588|     const d = await app('POST', '/api/v1/reservations', { cookie: ctx.…
+    589|     const rid = d.json.reservation.id;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/34]⎯
+
+ FAIL  tests/api.test.ts > X 一致性与修订迟到 > X-01 乱序回放后 sync：本地高版本内容不被旧 revision 覆盖（PK-001 先改到 r2 再回放）
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:611:83
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/34]⎯
+

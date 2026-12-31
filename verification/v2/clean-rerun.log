@@ -1,0 +1,284 @@
+# v2 clean rerun (post-fix) 2026-12-31T19:19:33.1156950+08:00
+
+=== initial-npm-ci :: cwd=<workspace> :: cmd=npm ci --no-audit --no-fund
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 76 packages in 46s
+EXIT=0
+
+=== initial-db-reset-1 :: cwd=<workspace> :: cmd=npm run db:reset
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 db:reset
+> node db/reset.mjs
+
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}
+(node:34296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXIT=0
+
+=== initial-db-reset-2 :: cwd=<workspace> :: cmd=npm run db:reset
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 db:reset
+> node db/reset.mjs
+
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}
+(node:18708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXIT=0
+
+=== initial-npm-test :: cwd=<workspace> :: cmd=npm test
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <workspace>
+
+ ✓ tests/legacy-inventory.test.ts (3 tests) 11ms
+(node:36472) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/legacy.test.ts (3 tests) 2080ms
+   ✓ legacy seeded data > seeds 18 gear, 7 direct orders, 2 maintenance  739ms
+   ✓ legacy seeded data > seeds 2 kits with the promised composition  673ms
+   ✓ legacy seeded data > all serial numbers are unique  664ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  19:20:27
+   Duration  7.14s (transform 166ms, setup 0ms, collect 213ms, tests 2.09s, environment 1ms, prepare 505ms)
+
+EXIT=0
+
+=== initial-typecheck :: cwd=<workspace> :: cmd=npm run typecheck
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 typecheck
+> tsc --noEmit
+
+EXIT=0
+
+=== initial-build :: cwd=<workspace> :: cmd=npm run build
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 build
+> next build
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of <workspace>\pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * <workspace>
+   * <workspace>
+   * <workspace>
+System.Management.Automation.RemoteException
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 12.3s
+   Linting and checking validity of types ...
+   Collecting page data ...
+(node:31888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      138 B         103 kB
+├ ○ /_not-found                            992 B         103 kB
+├ ƒ /api/gear                              138 B         103 kB
+├ ƒ /api/orders                            138 B         103 kB
+├ ƒ /api/session                           138 B         103 kB
+├ ƒ /gear                                  138 B         103 kB
+├ ○ /login                                 674 B         103 kB
+└ ƒ /orders                                138 B         103 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/255-a2419f74ea965125.js       46.3 kB
+  ├ chunks/4bd1b696-928e4956cf34d3e6.js  54.2 kB
+  └ other shared chunks (total)          1.91 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+EXIT=0
+
+=== apply-solution :: cwd=<workspace> :: cmd=node solution\apply.mjs soltest
+applied 20 solution files to soltest
+EXIT=0
+
+=== solution-npm-ci :: cwd=<workspace> :: cmd=npm ci --no-audit --no-fund
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 76 packages in 31s
+EXIT=0
+
+=== solution-db-reset :: cwd=<workspace> :: cmd=npm run db:reset
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 db:reset
+> node db/reset.mjs
+
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"callSheets":11,"users":4}
+(node:34192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXIT=0
+
+=== solution-typecheck :: cwd=<workspace> :: cmd=npm run typecheck
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 typecheck
+> tsc --noEmit
+
+EXIT=0
+
+=== solution-build :: cwd=<workspace> :: cmd=npm run build
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> jingxia-gear@0.1.0 build
+> next build
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of <workspace>\pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * <workspace>
+   * <workspace>
+   * <workspace>
+System.Management.Automation.RemoteException
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 11.4s
+   Linting and checking validity of types ...
+   Collecting page data ...
+(node:36060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34360) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25228) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19004) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32832) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30988) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29236) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32716) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32988) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37776) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      159 B         103 kB
+├ ○ /_not-found                            993 B         103 kB
+├ ƒ /api/gear                              159 B         103 kB
+├ ƒ /api/orders                            159 B         103 kB
+├ ƒ /api/session                           159 B         103 kB
+├ ƒ /api/v1/call-sheets                    159 B         103 kB
+├ ƒ /api/v1/call-sheets/[sheetId]          159 B         103 kB
+├ ƒ /api/v1/reservations                   159 B         103 kB
+├ ƒ /api/v1/reservations/[id]              159 B         103 kB
+├ ƒ /api/v1/reservations/[id]/cancel       159 B         103 kB
+├ ƒ /api/v1/reservations/[id]/confirm      159 B         103 kB
+├ ƒ /api/v1/shoots/sync                    159 B         103 kB
+├ ƒ /gear                                  159 B         103 kB
+├ ○ /login                                 674 B         103 kB
+├ ƒ /orders                                159 B         103 kB
+├ ƒ /reservations                          165 B         106 kB
+├ ƒ /reservations/[id]                     159 B         103 kB
+├ ƒ /shoots                                165 B         106 kB
+└ ƒ /shoots/[sheetId]                      159 B         103 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/255-f5a6d2adaaea6ff5.js       46.3 kB
+  ├ chunks/4bd1b696-0974a6438dfebcf8.js  54.2 kB
+  └ other shared chunks (total)          1.91 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+EXIT=0
+
+=== verifier-npm-ci :: cwd=<workspace> :: cmd=npm ci --no-audit --no-fund
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 57 packages in 5s
+EXIT=0
+
+=== verifier-ref-run :: cwd=<workspace> :: cmd=node run_all.mjs --app ..\soltest
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"callSheets":11,"users":4}
+(node:30532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///<workspace>
+  if (!ok1 || !ok2) throw new Error('servers not ready ' + JSON.stringify({ ok1, ok2 }));
+                          ^
+System.Management.Automation.RemoteException
+Error: servers not ready {"ok1":false,"ok2":true}
+    at file:///<workspace>
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+System.Management.Automation.RemoteException
+Node.js v22.22.2
+EXIT=1
+
+=== verifier-initial-reverse :: cwd=<workspace> :: cmd=node run_all.mjs --app ..\workspace\jingxia_gear
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}
+(node:33768) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///<workspace>
+  if (!ok1 || !ok2) throw new Error('servers not ready ' + JSON.stringify({ ok1, ok2 }));
+                          ^
+System.Management.Automation.RemoteException
+Error: servers not ready {"ok1":false,"ok2":true}
+    at file:///<workspace>
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+System.Management.Automation.RemoteException
+Node.js v22.22.2
+EXIT=1
+V2_CLEAN_FINAL_DONE

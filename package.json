@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "db:reset": "node workspace/jingxia_gear/db/reset.mjs",
-    "verify:package": "node scripts/verify-package.mjs"
+    "verify:package": "node scripts/verify-package.mjs",
+    "verify:hygiene": "node scripts/hygiene-scan.mjs"
   }
 }

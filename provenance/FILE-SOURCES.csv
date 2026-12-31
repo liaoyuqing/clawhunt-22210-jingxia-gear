@@ -9,3 +9,9 @@ solution/**,原创,MIT
 verifier/**,原创,MIT
 provenance/**,原创,CC BY 4.0
 verification/**,原创,CC BY 4.0
+verifier-independent/**,独立复核代理 reviewer-22210 原创（未读 solution 源码）,MIT
+provenance/INDEPENDENCE.md,原创（作者独立性声明）,CC BY 4.0
+MODIFICATIONS.md,原创（修订记录）,CC BY 4.0
+scripts/**,原创（包检查与卫生扫描脚本）,MIT
+README.md,原创（说明，V2 更新）,CC BY 4.0
+package.json,原创（根脚本）,MIT

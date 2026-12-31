@@ -28,5 +28,5 @@ npm run start
 ## 关键点
 
 - 事务：`BEGIN IMMEDIATE` 内重查状态、revision、可用量，再写 `reservation_days`（PRIMARY KEY (gear_id, day) 唯一约束兜底同日冲突）。
-- 幂等：idempotency_keys 表（key + endpoint + request_hash + status_code + response_text），同键同体返原结果，异体 409。
+- 幂等：idempotency_keys 表（key 为主键，+ endpoint + request_hash + status_code + response_text）。幂等指纹 = 端点（含预占 id）+ 规范化请求体；同键同目标同体重放原结果（同状态码、同响应体），同键用于不同目标或不同请求体 → 409 `IDEMPOTENCY_CONFLICT`，不产生副作用。v2 返修修正：v1 的 confirm 幂等指纹只含预占 id、未含请求体，且按 key+endpoint 查询会覆写同键记录；`findIdempotency(key)` 改为按 key 全局查找并比对 endpoint 与指纹。
 - 权限：所有写路由首先 `requireRoles`（assistant 可 sync/建草稿，keeper 可 confirm/cancel，viewer 只读，未登录 401）。

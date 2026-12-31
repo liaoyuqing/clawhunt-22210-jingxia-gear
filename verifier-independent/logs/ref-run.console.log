@@ -1,0 +1,55 @@
+db reset exit=0 out={"gear":18,"kits":2,"directOrders":7,"maintenance":2,"callSheets":11,"users":4}
+
+(node:27744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+mock up=true
+app up=true
+
+>>> ref-api: <node>/node.exe <workspace> run --reporter=verbose
+<<< ref-api exit=0 (90.8s)
+
+>>> ref-ui: <node>/node.exe <workspace> test --reporter=list
+<<< ref-ui exit=0 (24.7s)
+
+=== SUMMARY ref ===
+{
+  "label": "ref",
+  "run_at": "2026-12-31T11:08:58.730Z",
+  "app": "<prep>/solution-app",
+  "ports": {
+    "app": 3340,
+    "mock": 4340
+  },
+  "api": {
+    "exit": 0,
+    "passed": 40,
+    "failed": 0
+  },
+  "ui": {
+    "exit": 0,
+    "passed": 10,
+    "failed": 0
+  },
+  "passed": 50,
+  "failed": 0,
+  "actions": [
+    {
+      "name": "ref-db-reset.log",
+      "cmd": "node <app>/db/reset.mjs",
+      "exit": 0,
+      "file": "ref-db-reset.log"
+    },
+    {
+      "name": "ref-api.log",
+      "cmd": "node <verifier>\\node_modules\\vitest\\vitest.mjs run --reporter=verbose",
+      "exit": 0,
+      "file": "ref-api.log"
+    },
+    {
+      "name": "ref-ui.log",
+      "cmd": "node <verifier>\\node_modules\\@playwright\\test\\cli.js test --reporter=list",
+      "exit": 0,
+      "file": "ref-ui.log"
+    }
+  ]
+}

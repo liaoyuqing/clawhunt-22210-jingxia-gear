@@ -1,0 +1,55 @@
+db reset exit=0 out={"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}
+
+(node:32368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+mock up=true
+app up=true
+
+>>> initial-api: <node>/node.exe <workspace> run --reporter=verbose
+<<< initial-api exit=1 (78.3s)
+
+>>> initial-ui: <node>/node.exe <workspace> test --reporter=list
+<<< initial-ui exit=1 (148.9s)
+
+=== SUMMARY initial ===
+{
+  "label": "initial",
+  "run_at": "2026-12-31T11:28:37.445Z",
+  "app": "<workspace>",
+  "ports": {
+    "app": 3380,
+    "mock": 4380
+  },
+  "api": {
+    "exit": 1,
+    "passed": 6,
+    "failed": 34
+  },
+  "ui": {
+    "exit": 1,
+    "passed": 3,
+    "failed": 7
+  },
+  "passed": 9,
+  "failed": 41,
+  "actions": [
+    {
+      "name": "initial-db-reset.log",
+      "cmd": "node <app>/db/reset.mjs",
+      "exit": 0,
+      "file": "initial-db-reset.log"
+    },
+    {
+      "name": "initial-api.log",
+      "cmd": "node <verifier>\\node_modules\\vitest\\vitest.mjs run --reporter=verbose",
+      "exit": 1,
+      "file": "initial-api.log"
+    },
+    {
+      "name": "initial-ui.log",
+      "cmd": "node <verifier>\\node_modules\\@playwright\\test\\cli.js test --reporter=list",
+      "exit": 1,
+      "file": "initial-ui.log"
+    }
+  ]
+}

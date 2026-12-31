@@ -1,0 +1,22 @@
+### CMD: node <verifier>\node_modules\@playwright\test\cli.js test --reporter=list
+### START: 2026-12-31T11:28:21.139Z
+### EXIT CODE: 0
+### ORIGINAL STDOUT+STDERR
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\ui.spec.ts:30:1 › U-01 /gear 旧页：18 件、类别筛选 机身 6 件 (1.8s)
+  ok  2 tests\ui.spec.ts:45:1 › U-02 /orders 旧页：7 张直属单与 2 条维修封锁 (795ms)
+  ok  3 tests\ui.spec.ts:58:1 › U-03 /shoots 列表：11 条、占用区间、PK-005 缺件数 1、其余齐套 (742ms)
+  ok  4 tests\ui.spec.ts:76:1 › U-04 /shoots?category=监视器 筛选为 PK-003/005/008/011 (576ms)
+  ok  5 tests\ui.spec.ts:87:1 › U-05 /shoots?date=2027-02-07 命中 PK-005（占用区间覆盖） (556ms)
+  ok  6 tests\ui.spec.ts:96:1 › U-06 /shoots/PK-001 详情：占用区间、齐套、缺件数 0、一键建预占草稿按钮 (562ms)
+  ok  7 tests\ui.spec.ts:109:1 › U-07 详情页点击一键建预占草稿 → 生成 1 条 draft 预占 (2.5s)
+  ok  8 tests\ui.spec.ts:124:1 › U-08 预占详情页：库管看到确认/取消按钮，点确认后状态 confirmed (2.5s)
+  ok  9 tests\ui.spec.ts:154:1 › U-09 登录页表单登录 keeper-1 成功 (652ms)
+  ok 10 tests\ui.spec.ts:162:1 › U-10 viewer 只读可查看 /shoots 与详情（不提供/不可用写操作） (880ms)
+
+  10 passed (15.6s)
+
+(node:28560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

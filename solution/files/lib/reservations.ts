@@ -41,8 +41,9 @@ export function canonicalRequest(value: unknown): string {
 
 interface IdemRow { key: string; endpoint: string; requestHash: string; statusCode: number; responseText: string }
 
-export function findIdempotency(key: string, endpoint: string): IdemRow | null {
-  const row = getDb().prepare('SELECT key, endpoint, request_hash AS requestHash, status_code AS statusCode, response_text AS responseText FROM idempotency_keys WHERE key = ? AND endpoint = ?').get(key, endpoint) as unknown as IdemRow | undefined;
+// 幂等键全局唯一（idempotency_keys.key 为主键）：按 key 查已有记录，由调用方比对端点与请求指纹。
+export function findIdempotency(key: string): IdemRow | null {
+  const row = getDb().prepare('SELECT key, endpoint, request_hash AS requestHash, status_code AS statusCode, response_text AS responseText FROM idempotency_keys WHERE key = ?').get(key) as unknown as IdemRow | undefined;
   return row ?? null;
 }
 

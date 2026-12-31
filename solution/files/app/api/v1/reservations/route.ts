@@ -13,9 +13,9 @@ export async function POST(req: NextRequest) {
   if (!body || !body.sheetId) return errorResponse(400, 'VALIDATION_ERROR', '缺少 sheetId');
   const endpoint = 'POST /api/v1/reservations';
   const hash = requestHashOf(body);
-  const prior = findIdempotency(key, endpoint);
+  const prior = findIdempotency(key);
   if (prior) {
-    if (prior.requestHash !== hash) return errorResponse(409, 'IDEMPOTENCY_CONFLICT', '同一 Idempotency-Key 的请求体不一致');
+    if (prior.endpoint !== endpoint || prior.requestHash !== hash) return errorResponse(409, 'IDEMPOTENCY_CONFLICT', '同一 Idempotency-Key 用于了不同的请求');
     return new NextResponse(prior.responseText, { status: prior.statusCode, headers: { 'content-type': 'application/json' } });
   }
   try {

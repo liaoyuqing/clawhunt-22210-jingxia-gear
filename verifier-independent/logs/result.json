@@ -1,0 +1,171 @@
+{
+  "sessionId": "bef13e48-6655-4ddf-8bd9-f9a75b74f3fc",
+  "run_at": "2026-12-31T19:24:00+08:00",
+  "reviewer": "独立复核代理 reviewer-22210",
+  "subject": "ClawHunt 订单 22210 题包 · 参考解黑盒 commit 45d958b",
+  "ref": {
+    "api_exit": 0,
+    "ui_exit": 0,
+    "passed": 50,
+    "failed": 0,
+    "api_passed": 40,
+    "ui_passed": 10,
+    "runner_exit": 0,
+    "run_at": "2026-12-31T11:08:58.730Z",
+    "logs": [
+      "logs/ref-api.log",
+      "logs/ref-ui.log",
+      "logs/ref-db-reset.log",
+      "logs/ref-summary.json",
+      "logs/ref-run.log"
+    ]
+  },
+  "ref_pre_fix": {
+    "api_exit": 1,
+    "ui_exit": 0,
+    "passed": 49,
+    "failed": 1,
+    "api_passed": 39,
+    "ui_passed": 10,
+    "runner_exit": 1,
+    "run_at": "2026-12-31T10:59:13.478Z",
+    "failed_cases": [
+      "I-04 确认同 key 异体未返回 409 IDEMPOTENCY_CONFLICT（返回 200）"
+    ],
+    "logs": [
+      "logs/pre-fix-ref-api.log",
+      "logs/pre-fix-ref-ui.log",
+      "logs/pre-fix-ref-summary.json",
+      "logs/pre-fix-ref-run.log"
+    ]
+  },
+  "initial": {
+    "api_exit": 1,
+    "ui_exit": 1,
+    "passed": 9,
+    "failed": 41,
+    "api_passed": 6,
+    "api_failed": 34,
+    "ui_passed": 3,
+    "ui_failed": 7,
+    "runner_exit": 1,
+    "run_at": "2026-12-31T11:16:13.323Z",
+    "passed_cases": [
+      "R-01",
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-06",
+      "U-01",
+      "U-02",
+      "U-09"
+    ],
+    "failed_api": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "A-05",
+      "A-06",
+      "S-01",
+      "S-02",
+      "S-03",
+      "S-04",
+      "S-05",
+      "S-06",
+      "S-07",
+      "S-08",
+      "S-09",
+      "K-01",
+      "K-02",
+      "K-03",
+      "K-04",
+      "K-05",
+      "K-06",
+      "K-07",
+      "I-01",
+      "I-02",
+      "I-03",
+      "I-04",
+      "I-05",
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-06",
+      "X-01"
+    ],
+    "failed_ui": [
+      "U-03",
+      "U-04",
+      "U-05",
+      "U-06",
+      "U-07",
+      "U-08",
+      "U-10"
+    ],
+    "logs": [
+      "logs/initial-api.log",
+      "logs/initial-ui.log",
+      "logs/initial-db-reset.log",
+      "logs/initial-summary.json",
+      "logs/initial-run.log",
+      "logs/initial-build.log"
+    ]
+  },
+  "commands": [
+    {
+      "step": "initial-app build",
+      "cmd": "cd <review>/prep/initial-app; npm ci; node db/reset.mjs; npm run build",
+      "exit": 0,
+      "log": "logs/initial-build.log"
+    },
+    {
+      "step": "ref pre-fix run (api+ui)",
+      "cmd": "cd verifier && node run.mjs --app <review>/prep/solution-app --mock-dir <review>/prep/mock_partner --port 3340 --mock-port 4340 --label ref --logdir <review>/logs",
+      "exit": 1,
+      "logs": [
+        "logs/pre-fix-ref-api.log",
+        "logs/pre-fix-ref-ui.log",
+        "logs/pre-fix-ref-summary.json",
+        "logs/pre-fix-ref-run.log"
+      ]
+    },
+    {
+      "step": "ref post-fix run (api+ui)",
+      "cmd": "cd verifier && node run.mjs --app <review>/prep/solution-app --mock-dir <review>/prep/mock_partner --port 3340 --mock-port 4340 --label ref --logdir <review>/logs",
+      "exit": 0,
+      "logs": [
+        "logs/ref-api.log",
+        "logs/ref-ui.log",
+        "logs/ref-summary.json",
+        "logs/ref-run.log"
+      ]
+    },
+    {
+      "step": "i04 focused probe (post-fix)",
+      "cmd": "cd verifier && node i04-probe.mjs <review>/prep/solution-app <review>/prep/mock_partner 3360 4360",
+      "exit": 0,
+      "log": "logs/i04-probe.log"
+    },
+    {
+      "step": "initial reverse control run (api+ui)",
+      "cmd": "cd verifier && node run.mjs --app <review>/prep/initial-app --mock-dir <review>/prep/mock_partner --port 3350 --mock-port 4350 --label initial --logdir <review>/logs",
+      "exit": 1,
+      "logs": [
+        "logs/initial-api.log",
+        "logs/initial-ui.log",
+        "logs/initial-summary.json",
+        "logs/initial-run.log"
+      ]
+    }
+  ],
+  "notes": [
+    "修复前参考解仅 I-04 失败（confirm 同 key 异请求体返回 200 而非 409 IDEMPOTENCY_CONFLICT）；交付代理修复（幂等指纹含端点+请求体）后 50/50 通过。",
+    "初始 workspace 反向对照：旧功能回归 R-01..06 与 U-01/U-02/U-09 通过，其余新接口/新页面全部失败。",
+    "未覆盖项：幂等键跨进程/重启持久性未实测（列于 REPORT.md 第 7 节）。",
+    "观察项：重复同步无变化时仍 applied=11/skipped=0；未登录可读 /shoots 页面；点确认后 Server Action 跳转到 /shoots 列表。"
+  ]
+}

@@ -1,0 +1,12 @@
+﻿mockUp=true appUp=true
+login as 200 k1 200
+sync sync=200 {"synced":11,"pages":2,"applied":11,"skipped":0}
+draft status=201 id=RSV-d76d6248
+confirm bodyA -> 200 status=confirmed err=undefined
+confirm bodyB diff -> 409 status=undefined err={"code":"IDEMPOTENCY_CONFLICT","message":"同一 Idempotency-Key 用于了不同的请求"}
+confirm bodyA again -> 200 status=confirmed err=undefined
+draft2 A -> 201 id=RSV-fd0a241e
+draft2 B diff -> 409 err={"code":"IDEMPOTENCY_CONFLICT","message":"同一 Idempotency-Key 用于了不同的请求"}
+fresh confirm {a:1} -> 200
+same key {a:2} -> 409 err={"code":"IDEMPOTENCY_CONFLICT","message":"同一 Idempotency-Key 用于了不同的请求"}
+diff key same body -> 409 err={"code":"CONFLICT","message":"预占不是草稿状态","details":{"status":"confirmed"}}

@@ -1,0 +1,157 @@
+{"gear":18,"kits":2,"directOrders":7,"maintenance":2,"users":4}
+node : (node:31000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+所在位置 行:1 字符: 208
++ ... \verifier'; node run_all.mjs --app ..\workspace\jingxia_gear *>&1 | O ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:31000) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:5692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\ui.spec.ts:4:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /gear 旧页可用（18 件、类别筛选） (1.8s)
+  ok 2 tests\ui.spec.ts:12:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /orders 旧页可用（7 直属单、2 维修） (748ms)
+  x  3 tests\ui.spec.ts:18:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /shoots 列表与筛选 (5.6s)
+(node:35420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 tests\ui.spec.ts:28:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 详情页显示占用区间、齐套与缺件数，并有一键建草稿按钮 (6.4s)
+(node:35536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 tests\ui.spec.ts:36:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 缺件详情页显示缺件数 (6.5s)
+
+
+  1) tests\ui.spec.ts:18:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /shoots 列表与筛选 ──────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '拍摄通告' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '拍摄通告' }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: '拍摄通告' })
+
+
+      18 |   test('/shoots 列表与筛选', async ({ page }) => {
+      19 |     await page.goto('/shoots');
+    > 20 |     await expect(page.getByRole('heading', { name: '拍摄通告' })).toBeVisible();
+         |                                                               ^
+      21 |     await expect(page.locator('tbody tr')).toHaveCount(11);
+      22 |     await page.goto('/shoots?category=三脚架');
+      23 |     await expect(page.locator('tbody tr')).toHaveCount(4);
+        at <workspace>
+
+    Error Context: test-results\ui-镜匣器材库-UI-冒烟：-gear、-shoots、详情、-orders-shoots-列表与筛选\error-context.md
+
+  2) tests\ui.spec.ts:28:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 详情页显示占用区间、齐套与缺件数，并有一键建草稿按钮 ─────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /PK-001/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /PK-001/ }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: /PK-001/ })
+
+
+      28 |   test('详情页显示占用区间、齐套与缺件数，并有一键建草稿按钮', async ({ page }) => {
+      29 |     await page.goto('/shoots/PK-001');
+    > 30 |     await expect(page.getByRole('heading', { name: /PK-001/ })).toBeVisible();
+         |                                                                 ^
+      31 |     await expect(page.getByText('2027-01-07 → 2027-01-10')).toBeVisible();
+      32 |     await expect(page.getByText('齐套', { exact: true })).toBeVisible();
+      33 |     await expect(page.getByRole('button', { name: '一键建预占草稿' })).toBeVisible();
+        at <workspace>
+
+    Error Context: test-results\ui-镜匣器材库-UI-冒烟：-gear、-shoo-3cc48--详情页显示占用区间、齐套与缺件数，并有一键建草稿按钮\error-context.md
+
+  3) tests\ui.spec.ts:36:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 缺件详情页显示缺件数 ─────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('缺件数 1')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('缺件数 1') with timeout 5000ms
+      - waiting for getByText('缺件数 1')
+
+
+      36 |   test('缺件详情页显示缺件数', async ({ page }) => {
+      37 |     await page.goto('/shoots/PK-005');
+    > 38 |     await expect(page.getByText('缺件数 1')).toBeVisible();
+         |                                           ^
+      39 |   });
+      40 | });
+      41 |
+        at <workspace>
+
+    Error Context: test-results\ui-镜匣器材库-UI-冒烟：-gear、-shoots、详情、-orders-缺件详情页显示缺件数\error-context.md
+
+  3 failed
+    tests\ui.spec.ts:18:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › /shoots 列表与筛选 ───────────────────
+    tests\ui.spec.ts:28:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 详情页显示占用区间、齐套与缺件数，并有一键建草稿按钮 ──────
+    tests\ui.spec.ts:36:3 › 镜匣器材库 UI 冒烟：/gear、/shoots、详情、/orders › 缺件详情页显示缺件数 ──────────────────────
+  2 passed (32.9s)
+
+ RUN  v3.2.7 <workspace>
+
+ ❯ tests/api.test.ts (19 tests | 19 skipped) 146ms
+   ↓ AC3-1 两页 cursor 无重漏 > sync 走 2 页 11 条
+   ↓ AC3-1 两页 cursor 无重漏 > 本地列表 11 条且 sheetId 唯一
+   ↓ AC3-2 +00:00 转 Asia/Shanghai 日与占用区间 > PK-001 的 UTC 时间跨日后占用区间按上海日算
+   ↓ AC3-2 +00:00 转 Asia/Shanghai 日与占用区间 > 占用区间包含还回日后 1 天
+   ↓ AC3-3 套机齐套与缺件数 > PK-001 齐套 shortage 0
+   ↓ AC3-3 套机齐套与缺件数 > PK-005 缺件 1（监视器被维修/直属单占用后只剩 1）
+   ↓ AC3-4 前后 1 天边界与直属单/维修回归 > PK-001 可用量扣维修与直属单：机身 4（6−G-04−G-01）
+   ↓ AC3-4 前后 1 天边界与直属单/维修回归 > 旧 /api/gear 与 /api/orders 回归
+   ↓ AC3-5 429 按 Retry-After 重试同页不重复不跳页 > 第 1 次 429 后重试仍拿到完整 11 条
+   ↓ AC3-6 改期与取消 > 高 revision 可减量更新
+   ↓ AC3-6 改期与取消 > 取消只改状态
+   ↓ AC3-7 乱序低 revision 不覆盖高版 > replay 旧 revision 1 不覆盖 PK-003 的 2
+   ↓ AC3-8 幂等：同键同体返原结果，异体 409 > 同键同体两次返同一 reservation
+   ↓ AC3-8 幂等：同键同体返原结果，异体 409 > 同键异体 409 IDEMPOTENCY_CONFLICT
+   ↓ AC3-8 幂等：同键同体返原结果，异体 409 > 缺 Idempotency-Key 400
+   ↓ AC3-9 并发确认一成一 409 > 两个库管并发确认同一稿：一人 200，一人 409
+   ↓ AC3-10 权限：未登录 401、越权 403 > 未登录读接口 401
+   ↓ AC3-10 权限：未登录 401、越权 403 > viewer 写操作 403
+   ↓ AC3-10 权限：未登录 401、越权 403 > assistant 确认 403，keeper 同步 403
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api.test.ts [ tests/api.test.ts ]
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api.test.ts:16:20
+     14|   anon = new Session();
+     15|   const r = await syncAs(assistant);
+     16|   expect(r.status).toBe(200);
+       |                    ^
+     17| });
+     18| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  19 skipped (19)
+   Start at  19:26:35
+   Duration  927ms (transform 78ms, setup 0ms, collect 86ms, tests 146ms, environment 0ms, prepare 136ms)
+
+VERIFIER ui exit=1 api exit=1

@@ -1,0 +1,109 @@
+### CMD: node <verifier>\node_modules\vitest\vitest.mjs run --reporter=verbose
+### START: 2026-12-31T11:00:52.104Z
+### EXIT CODE: 1
+### ORIGINAL STDOUT+STDERR
+
+ RUN  v3.2.7 <verifier>
+
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-01 GET /api/gear 返回 18 件、total=18 40ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-02 GET /api/gear?category=机身 过滤为 6 件 25ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-03 GET /api/gear?q=JX-SN-0007 精确命中 1 件 (G-07) 23ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-04 GET /api/orders 返回 7 张直属单与 2 条维修封锁，备注原样 38ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-05 /api/session 登录/会话/退出回归 146ms
+ ✓ tests/api.test.ts > R 回归 · 旧接口与旧页 > R-06 旧页面 /gear 与 /orders 返回 200 且含关键内容 142ms
+ ✓ tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-01 未登录访问所有 /api/v1 端点均 401 AUTH_REQUIRED 106ms
+ ✓ tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-02 viewer 写操作全部 403 FORBIDDEN 51ms
+ ✓ tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-03 keeper 不能 sync / 建草稿（403），assistant 不能 confirm / cancel（403） 44ms
+ ✓ tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-04 未登录/越权优先于缺 Idempotency-Key（401/403 而非 400） 40ms
+ ✓ tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-05 有权限但缺 Idempotency-Key → 400 VALIDATION_ERROR（草稿与确认） 21ms
+ ✓ tests/api.test.ts > A 权限 · 401/403/400 与错误包络 > A-06 缺 sheetId → 400；不存在的 sheetId/reservation → 404 NOT_FOUND 63ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-01 首次 sync：11 条、2 页、applied=11、skipped=0 78ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-02 模拟器请求日志：恰 2 次 200；cursor=null→Y3Vyc29yOjY 原样；6+5 条 8ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-03 无变化再 sync：synced=11、pages=2；再次同步后列表仍 11 条且内容/版本不变（同 revision 可计 applied 或 skipped，记录实际值） 61ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-04 列表落库：11 条、sheetId 唯一、无重漏 29ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-05 逐条字段落库：title/shootOn/loadInAt/returnAt(+00:00)/needs/revision/status 45ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-06 429：按 Retry-After 重试同页，不重复不跳页，最终 11 条 7273ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-07 改期（高 revision 减量）：PK-003 r2 需求减半 → 本地同步为 r2 新需求 7376ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-08 乱序低 revision 不覆盖高版本（replay-old → skipped，仍为高版本） 84ms
+ ✓ tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-09 通告取消只标记：PK-002 取消后本地 status=cancelled/revision=2；直属单、备注未被改 6574ms
+ ✓ tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-01 详情返回 sheet/needs/occupancy/availability/kit 或等效齐套字段 25ms
+ ✓ tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-02 UTC→Asia/Shanghai 跨日：PK-001 load 01-07T16:30Z 视为 01-08，占用 01-07..01-10；PK-004 return 02-04T16:30Z 视为 02-05，占用至 02-06 41ms
+ ✓ tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-03 全部 11 条占用区间与手算一致（首尾含） 202ms
+ ✓ tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-04 全部 11 条：整段最小可用量 + 齐套 + 缺件数 与手算一致 210ms
+ ✓ tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-05 PK-005 不齐套、缺件数=1（监视器整段最小可用 1） 18ms
+ ✓ tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-06 套机定义 A/B：齐套按整组，序列号不重复（A 套机全齐；B 套机在 PK-005 因监视器不足不齐） 53ms
+ ✓ tests/api.test.ts > K 计算 · 日期 / 占用区间 / 可用量 / 齐套缺件 / 套机 > K-07 本地通告列表筛选：?date= / ?category= / ?status=active 7145ms
+ ✓ tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-01 建草稿 201；同 key 同体重发 201 同 id、仅 1 条 7276ms
+ ✓ tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-02 同 key 异体 → 409 IDEMPOTENCY_CONFLICT，不产生新草稿 24ms
+ ✓ tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-03 确认 200 confirmed、写入占用日；同 key 同体重发 200 同结果；不同 key 再次确认 409 CONFLICT 159ms
+ × tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-04 确认同 key 异体 → 409 IDEMPOTENCY_CONFLICT（首次确认带 body A，重发同 key 带 body B） 100ms
+   → expected 200 to be 409 // Object.is equality
+ ✓ tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-05 同一 Idempotency-Key 用在另一张预占的 confirm 上：记录实际行为（契约只写“同一 key 配不同请求体”，路径目标是否算请求体未明） 132ms
+ ✓ tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-01 确认时重查齐套：PK-005 不齐套 → 409 CONFLICT 带缺件明细，草稿仍在 6015ms
+ ✓ tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-02 确认时重查版本：草稿基于 r1，拍板改期到 r2 并 sync 后 confirm → 409 VERSION_CONFLICT 5308ms
+ ✓ tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-03 同一器材同日唯一：PK-003 的两张草稿先后确认（不同 key），第一张占满监视器与三脚架，第二张 409 CONFLICT 带缺件明细 5417ms
+ ✓ tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-04 两个库管并发确认同一草稿：恰一 200、一 409，且可读到最新 confirmed 状态 6928ms
+ ✓ tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-05 取消只标记：已确认预占取消后状态 cancelled、占用日释放、记录仍可读；其他失败不计 7034ms
+ ✓ tests/api.test.ts > C 冲突 · 齐套 / 缓冲 / 版本 / 并发 / 取消 > C-06 通告被取消后，已确认预占仍保留并继续占用日期（sync 取消后复核确认 PK-002 占用） 5911ms
+ ✓ tests/api.test.ts > X 一致性与修订迟到 > X-01 乱序回放后 sync：本地高版本内容不被旧 revision 覆盖（PK-001 先改到 r2 再回放） 6320ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 39 passed (40)
+   Start at  18:59:20
+   Duration  91.20s (transform 211ms, setup 0ms, collect 222ms, tests 89.82s, environment 0ms, prepare 256ms)
+
+
+(node:32868) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | tests/api.test.ts > S 同步 · 分页 / 429 / 修订 / 幂等 > S-03 无变化再 sync：synced=11、pages=2；再次同步后列表仍 11 条且内容/版本不变（同 revision 可计 applied 或 skipped，记录实际值）
+[OBSERVATION] repeat sync (same revision) counters: applied=11 skipped=0
+
+(node:31788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-05 同一 Idempotency-Key 用在另一张预占的 confirm 上：记录实际行为（契约只写“同一 key 配不同请求体”，路径目标是否算请求体未明）
+[OBSERVATION] confirm Idempotency-Key 未跨 reservation 全局去重：同 key 异目标返回 200 并写入占用日（r1=RSV-c8f6a3b6, r2=RSV-2bdb98e0）
+
+(node:25000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33436) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api.test.ts > I 幂等 · 草稿 / 确认 / 取消 > I-04 确认同 key 异体 → 409 IDEMPOTENCY_CONFLICT（首次确认带 body A，重发同 key 带 body B）
+AssertionError: expected 200 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 200
+
+ ❯ tests/api.test.ts:446:23
+    444|     expect(c1.status).toBe(200);
+    445|     const c2 = await app('POST', '/api/v1/reservations/' + rid + '/con…
+    446|     expect(c2.status).toBe(409);
+       |                       ^
+    447|     expectErrorBody(c2.json, 'IDEMPOTENCY_CONFLICT');
+    448|     // 再重发首次的 body A，应再次得到 200 同结果
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,13 @@
+### CMD: cd verifier && node run.mjs --app <app> --mock-dir <mock> --port 3340 --mock-port 4340 --label ref --logdir ../logs
+### START: 2026-12-31T10:59:13.478Z
+### EXIT CODE: 1
+### NOTE: 修复前参考解（I-04 失败）的 runner 控制台输出（UTF-8 转码）
+
+db reset exit=0 out={"gear":18,"kits":2,"directOrders":7,"maintenance":2,"callSheets":11,"users":4}
+
+(node:27744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+mock up=true
+app up=true
+
+>>> ref-api: <node>/node.exe <workspace> run --reporter=verbose
