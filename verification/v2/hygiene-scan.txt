@@ -1,4 +1,4 @@
-# hygiene scan of repo tree (115 files; excludes this report itself)
+# hygiene scan of repo tree (116 files; excludes this report itself)
 
 secret_key: 0
 gh_token: 0

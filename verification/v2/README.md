@@ -13,7 +13,7 @@
 | `independent-initial-console.log` | `cd verifier-independent/verifier && node run.mjs --app ../../workspace/jingxia_gear --mock-dir ../../mock_partner --port 3380 --mock-port 4380 --label initial --logdir ../clean-logs` | runner EXIT=1；API 6 passed / 34 failed；UI 3 passed / 7 failed |
 | `independent-initial-api.log`、`independent-initial-ui.log`、`independent-initial-summary.json`、`independent-initial-db-reset.log` | 同上 runner 产出 | 9/41（预期失败） |
 | `package-check.txt` | `node scripts/verify-package.mjs` | missing=[]，counts 全部相符，`PACKAGE CHECK PASS`，EXIT=0 |
-| `hygiene-scan.txt` | `node scripts/hygiene-scan.mjs` | 115 files，TOTAL 0，HYGIENE PASS，EXIT=0 |
+| `hygiene-scan.txt` | `node scripts/hygiene-scan.mjs` | 116 files，TOTAL 0，HYGIENE PASS，EXIT=0 |
 
 ## 说明
 
